@@ -85,7 +85,6 @@ IOT_Base_Fingerprint_Authentication
 │   └── verified.html
 │
 ├── database.sql
-└── README.md
 ```
 
 ---
@@ -223,10 +222,6 @@ Server response:
 * Multi exam hall support
 
 ---
-
-# 👨‍💻 Author
-
-**Amit Sahu**
 
 IoT & Embedded Systems Developer
 Project: Smart Examination Authentication System
