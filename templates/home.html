@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+<style>
+    /* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Animated Gradient Background */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #00c6ff, #0072ff, #667eea, #764ba2);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+/* Background Animation */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glass Card */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    color: #fff;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Fade Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+    margin-bottom: 25px;
+}
+
+/* Scanner Box */
+.scanner {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+/* Moving Scan Line */
+.scan-line {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: #ffffff;
+    animation: scanMove 2s linear infinite;
+}
+
+/* Scan Animation */
+@keyframes scanMove {
+    0% { top: 0; }
+    50% { top: 100%; }
+    100% { top: 0; }
+}
+
+p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .card {
+        padding: 25px;
+    }
+
+    .scanner {
+        height: 120px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+
+</style>
+</head>
+<body>
+    <div class="container">
+    <div class="card">
+        <h1>Scan Your Finger</h1>
+        <div class="scanner">
+            <div class="scan-line"></div>
+        </div>
+        <p>Waiting for Finger...</p>
+    </div>
+</div>
+<script>
+let timer = setInterval(function(){
+
+    fetch('/last_code')
+    .then(response => response.text())
+    .then(data => {
+
+        console.log("Last Code: " + data);
+
+        // Check if valid data
+        if(data && data !== "none"){
+
+            clearInterval(timer);   // 🔴 STOP interval
+            window.location.href = "/hardware?code=" + data;  // 🔵 Redirect ONCE
+        }
+
+    });
+
+}, 2000);
+</script>
+</body>
+</html>

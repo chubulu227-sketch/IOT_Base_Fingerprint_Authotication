@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+<style>
+    /* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Background */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* Glass Container */
+.container form {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    color: #fff;
+}
+
+/* Heading */
+form h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Input Box */
+.input-box {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+/* Input */
+.input-box input {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 8px;
+    outline: none;
+    color: #fff;
+    font-size: 16px;
+}
+
+/* Label */
+.input-box label {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    color: rgba(255,255,255,0.7);
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+/* Floating Effect */
+.input-box input:focus + label,
+.input-box input:valid + label {
+    top: -10px;
+    left: 10px;
+    font-size: 12px;
+    background: rgba(0,0,0,0.4);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #fff;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ddd;
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container form {
+        padding: 25px;
+    }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+    <form action="/submit" method="POST">
+        <h2>Register Now</h2>
+
+        <input type="hidden" name="button_code" value="{{code}}">
+
+        <div class="input-box">
+            <input type="text" name="name" required>
+            <label>Name</label>
+        </div>
+
+        <div class="input-box">
+            <input type="text" name="roll" required>
+            <label>Roll Number</label>
+        </div>
+
+        <div class="input-box">
+            <input type="text" name="mobile" required>
+            <label>Mobile Number</label>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+</body>
+</html>
